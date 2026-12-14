@@ -1,3 +1,3 @@
-# Hello World
+# weather-app
 
-this is a template for a project using webpack
+A mandatory weather app using public weather API (Visual Crossing) cuz why not lmao
