@@ -1,0 +1,78 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 32px;
+  background-color: var(--color-base-100);
+  box-shadow: 0 64px 128px hsl(0, 0%, 0%, 0.1);
+  grid-column: 1 / 4;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--color-base-300);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  cursor: pointer;
+}
+
+.logo__icon {
+  width: 64px;
+  margin-right: 8px;
+}
+:root[data-theme='dark'] .logo__icon {
+  filter: invert();
+}
+
+.logo__text,
+.logo__text * {
+  font-family: 'Sunny Spells Basic';
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--color-base-content);
+}
+
+.logo__text--primary {
+  color: var(--color-primary);
+}
+
+:root[data-theme='dark'] .search__control,
+:root[data-theme='dark'] .search__btn {
+  border: 1px solid oklch(97.807% 0.029 256.847 / 0.25);
+}
+:root[data-theme='light'] .search__control,
+:root[data-theme='light'] .search__btn {
+  border: 1px solid oklch(21% 0.006 285.885 / 0.25);
+}
+.search {
+  display: flex;
+  flex-direction: row;
+  box-shadow: 0px 8px 16px hsl(0, 0%, 0%, 0.1);
+}
+.search__control {
+  padding: 8px 16px;
+
+  border-right: none;
+  border-radius: 8px 0px 0px 8px;
+  background-color: var(--color-base-100);
+}
+
+.search__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  border: 1px solid oklch(97.807% 0.029 256.847 / 0.25);
+  border-left: none;
+  border-radius: 0px 8px 8px 0px;
+}
+.search__icon {
+  width: 24px;
+  height: 24px;
+  filter: invert();
+}

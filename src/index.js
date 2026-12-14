@@ -1,3 +1,5 @@
 import './style.css';
+import Header from './components/Header/Header.js';
 
-console.log('Hello World');
+document.documentElement.setAttribute('data-theme', 'dark');
+document.body.replaceChildren(Header());
