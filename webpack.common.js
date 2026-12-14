@@ -22,7 +22,7 @@ export default {
       },
       {
         test: /\.css$/i,
-        use: ['postcss-loader'],
+        use: ['style-loader', 'css-loader', 'postcss-loader'],
       },
     ],
   },
