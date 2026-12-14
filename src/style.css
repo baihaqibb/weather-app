@@ -96,4 +96,7 @@ body {
   background-color: var(--color-base-200);
   color: var(--color-base-content);
   font-family: Inter, Helvetica, sans-serif;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
 }
