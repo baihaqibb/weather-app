@@ -1,0 +1,87 @@
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('../../assets/backgrounds/clear-night.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--color-base-200);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-base-100);
+  padding: 32px;
+  background-color: light-dark(
+    oklch(98% 0 0 / 0.75),
+    oklch(23.26% 0.014 253.1 / 0.75)
+  );
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow: 0 32px 64px hsl(0, 0%, 0%, 0.15);
+  gap: 32px;
+}
+.panel__section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.panel__section--side {
+  flex-direction: row;
+}
+.panel__info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.panel__temperature {
+  display: flex;
+  align-items: start;
+}
+.panel__temperature--unit {
+  font-size: 0.5em;
+}
+
+.panel__heading,
+.panel__subheading,
+.panel__text {
+  margin: 0;
+}
+.panel__icon {
+  width: 24px;
+  height: 24px;
+}
+.panel__icon--xs {
+  width: 16px;
+  height: 16px;
+}
+.panel__icon--s {
+  width: 24px;
+  height: 24px;
+}
+.panel__icon--m {
+  width: 32px;
+  height: 32px;
+}
+.panel__icon--l {
+  width: 48px;
+  height: 48px;
+}
+.panel__icon--xl {
+  width: 64px;
+  height: 64px;
+}
+:root[data-theme='dark'] .panel__icon {
+  filter: invert();
+}
+
+.font-weight--med {
+  font-weight: 500;
+}
