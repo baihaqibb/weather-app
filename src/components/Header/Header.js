@@ -2,6 +2,7 @@ import './Header.css';
 import el from '../../utils/createElement.js';
 import weatherPartlyCloudy from '../../assets/icons/weather-partly-cloudy.svg';
 import magnify from '../../assets/icons/magnify.svg';
+import getWeatherData from '../../utils/getWeatherData.js';
 
 const Header = () => {
   const logo = el(
@@ -18,19 +19,27 @@ const Header = () => {
     }),
     el('div', { classList: ['logo__text'], text: 'eather' })
   );
+  const searchField = el('input', {
+    classList: ['search__control'],
+    attr: { type: 'input', placeholder: 'Enter a city name (e.g. Tokyo)' },
+  });
+  const searchBtn = el(
+    'button',
+    { classList: ['search__btn'] },
+    el('img', { classList: ['search__icon'], src: magnify })
+  );
+
   const searchbox = el(
     'div',
     { classList: ['search'] },
-    el('input', {
-      classList: ['search__control'],
-      attr: { type: 'input', placeholder: 'Enter a city name (e.g. Tokyo)' },
-    }),
-    el(
-      'button',
-      { classList: ['search__btn'] },
-      el('img', { classList: ['search__icon'], src: magnify })
-    )
+    searchField,
+    searchBtn
   );
+
+  searchBtn.addEventListener('click', () => {
+    const city = searchField.value;
+    getWeatherData(city).then((d) => console.log(d));
+  });
 
   return el('header', { classList: ['header'] }, logo, searchbox);
 };

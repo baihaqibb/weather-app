@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 export default {
+  dotenv: true,
   entry: './src/index.html',
   output: {
     module: true,
