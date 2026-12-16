@@ -1,0 +1,28 @@
+import fetchWeatherData from './fetchWeatherData.js';
+
+const subscribers = new Set();
+const notify = () => subscribers.forEach((fn) => fn());
+
+let state = { data: null, isLoading: false, errorMsg: '' };
+
+export const getState = () => state;
+
+export const subscribe = (fn) => {
+  subscribers.add(fn);
+  return () => subscribers.delete(fn);
+};
+
+export const getData = async (location) => {
+  try {
+    state.isLoading = true;
+    state.errorMsg = '';
+    notify();
+    const data = await fetchWeatherData(location);
+    state.isLoading = false;
+    state.data = data;
+    notify();
+  } catch (e) {
+    state.errorMsg = e;
+    notify();
+  }
+};

@@ -9,6 +9,8 @@
   background-color: var(--color-base-200);
 }
 .panel {
+  position: relative;
+  top: -32px;
   display: flex;
   flex-direction: column;
   align-items: center;

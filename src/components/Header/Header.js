@@ -2,7 +2,7 @@ import './Header.css';
 import el from '../../utils/createElement.js';
 import weatherPartlyCloudy from '../../assets/icons/weather-partly-cloudy.svg';
 import magnify from '../../assets/icons/magnify.svg';
-import getWeatherData from '../../utils/getWeatherData.js';
+import { getData } from '../../utils/view.js';
 
 const Header = () => {
   const logo = el(
@@ -37,8 +37,8 @@ const Header = () => {
   );
 
   searchBtn.addEventListener('click', () => {
-    const city = searchField.value;
-    getWeatherData(city).then((d) => console.log(d));
+    const location = searchField.value;
+    getData(location);
   });
 
   return el('header', { classList: ['header'] }, logo, searchbox);

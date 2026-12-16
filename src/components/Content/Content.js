@@ -4,20 +4,30 @@ import { ICONS as icon } from '../../utils/weatherIcons.js';
 import thermometer from '../../assets/icons/thermometer.svg';
 import waterOutline from '../../assets/icons/water-outline.svg';
 import windsock from '../../assets/icons/windsock.svg';
+import { getState, subscribe } from '../../utils/view.js';
 
-const Content = ({ data } = {}) => {
-  if (!data) {
-    return NoDataPanel();
-  }
-  const formattedData = {
-    location: data.resolvedAddress,
-    icon: data.currentConditions.icon,
-    conditions: data.currentConditions.conditions,
-    feelslike: data.currentConditions.feelslike,
-    humidity: data.currentConditions.humidity,
-    windspeed: data.currentConditions.windspeed,
+const Content = () => {
+  const root = el('main', { classList: ['content'] });
+  const render = () => {
+    const state = getState();
+    if (state.errorMsg) {
+      root.replaceChildren(Error(state.errorMsg));
+      return;
+    }
+    if (state.isLoading) {
+      root.replaceChildren(Loading());
+      return;
+    }
+    if (!state.data) {
+      root.replaceChildren(NoDataPanel());
+      return;
+    }
+    root.replaceChildren(Panel(state.data));
   };
-  return Panel(formattedData);
+
+  render();
+  subscribe(render);
+  return root;
 };
 
 const Panel = (data) => {
@@ -96,7 +106,7 @@ const Panel = (data) => {
             classList: ['panel__icon', 'panel__icon--xs'],
             src: windsock,
           }),
-          el('p', { classList: ['panel__text'], text: `${data.windsped}` })
+          el('p', { classList: ['panel__text'], text: `${data.windspeed}km/h` })
         )
       )
     )
@@ -105,11 +115,11 @@ const Panel = (data) => {
 
 const NoDataPanel = () => {
   return el(
-    'main',
-    { classList: ['content'] },
+    'div',
+    { classList: ['panel'] },
     el(
       'div',
-      { classList: ['panel'] },
+      { classList: ['panel__section'] },
       el('h1', {
         classList: ['panel__heading'],
         text: 'No weather data available',
@@ -117,6 +127,44 @@ const NoDataPanel = () => {
       el('p', {
         classList: ['panel__text', 'opacity-75'],
         text: 'Start by searching a city name on the searchbox above!',
+      })
+    )
+  );
+};
+
+const Loading = () => {
+  return el(
+    'div',
+    { classList: ['panel'] },
+    el(
+      'div',
+      { classList: ['panel__section'] },
+      el('h1', {
+        classList: ['panel__heading'],
+        text: 'Loading data...',
+      }),
+      el('p', {
+        classList: ['panel__text', 'opacity-75'],
+        text: 'Please wait a moment',
+      })
+    )
+  );
+};
+
+const Error = (errorMsg) => {
+  return el(
+    'div',
+    { classList: ['panel', 'panel--danger'] },
+    el(
+      'div',
+      { classList: ['panel__section'] },
+      el('h1', {
+        classList: ['panel__heading'],
+        text: 'Error!',
+      }),
+      el('p', {
+        classList: ['panel__text', 'opacity-75'],
+        text: errorMsg,
       })
     )
   );
