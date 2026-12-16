@@ -5,6 +5,7 @@ import thermometer from '../../assets/icons/thermometer.svg';
 import waterOutline from '../../assets/icons/water-outline.svg';
 import windsock from '../../assets/icons/windsock.svg';
 import { getState, subscribe } from '../../utils/view.js';
+import { capitalize } from '../../utils/formatString.js';
 
 const Content = () => {
   const root = el('main', { classList: ['content'] });
@@ -34,7 +35,10 @@ const Panel = (data) => {
   return el(
     'div',
     { classList: ['panel'] },
-    el('h1', { classList: ['panel__heading'], text: `${data.location}` }),
+    el('h1', {
+      classList: ['panel__heading'],
+      text: capitalize(data.location),
+    }),
     el(
       'div',
       { classList: ['panel__section'] },
@@ -44,7 +48,7 @@ const Panel = (data) => {
       }),
       el('p', {
         classList: ['panel__text', 'font-weight--med'],
-        text: `${data.conditions}`,
+        text: data.conditions,
       })
     ),
     el(

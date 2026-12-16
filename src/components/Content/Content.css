@@ -55,6 +55,7 @@
 .panel__subheading,
 .panel__text {
   margin: 0;
+  text-align: center;
 }
 .panel__icon {
   width: 24px;
