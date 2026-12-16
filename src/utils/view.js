@@ -1,4 +1,6 @@
 import fetchWeatherData from './fetchWeatherData.js';
+import { getBackground } from './weatherBackgrounds.js';
+import { getWeatherIcon } from './weatherIcons.js';
 
 const subscribers = new Set();
 const notify = () => subscribers.forEach((fn) => fn());
@@ -18,6 +20,8 @@ export const getData = async (location) => {
     state.errorMsg = '';
     notify();
     const data = await fetchWeatherData(location);
+    data.weatherIcon = await getWeatherIcon(data.icon);
+    data.bg = await getBackground(data.icon);
     state.isLoading = false;
     state.data = data;
     notify();

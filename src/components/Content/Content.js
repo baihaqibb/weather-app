@@ -1,7 +1,5 @@
 import './Content.css';
 import el from '../../utils/createElement.js';
-import { getWeatherIcon } from '../../utils/weatherIcons.js';
-import { getBackground } from '../../utils/weatherBackgrounds.js';
 import thermometer from '../../assets/icons/thermometer.svg';
 import waterOutline from '../../assets/icons/water-outline.svg';
 import windsock from '../../assets/icons/windsock.svg';
@@ -25,7 +23,7 @@ const Content = () => {
       return;
     }
     root.replaceChildren(Panel(state.data));
-    root.style.backgroundImage = `url(${getBackground(state.data.icon)})`;
+    root.style.backgroundImage = `url(${state.data.bg})`;
   };
 
   render();
@@ -46,7 +44,7 @@ const Panel = (data) => {
       { classList: ['panel__section'] },
       el('img', {
         classList: ['panel__icon', 'panel__icon--xl'],
-        src: getWeatherIcon(data.icon),
+        src: data.weatherIcon,
       }),
       el('p', {
         classList: ['panel__text', 'font-weight--med'],
