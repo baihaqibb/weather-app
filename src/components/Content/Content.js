@@ -32,51 +32,36 @@ const Content = () => {
 
 const Panel = (data) => {
   return el(
-    'main',
-    { classList: ['content'] },
+    'div',
+    { classList: ['panel'] },
+    el('h1', { classList: ['panel__heading'], text: `${data.location}` }),
     el(
       'div',
-      { classList: ['panel'] },
-      el('h1', { classList: ['panel__heading'], text: `${data.location}` }),
+      { classList: ['panel__section'] },
+      el('img', {
+        classList: ['panel__icon', 'panel__icon--xl'],
+        src: icon[data.icon],
+      }),
+      el('p', {
+        classList: ['panel__text', 'font-weight--med'],
+        text: `${data.conditions}`,
+      })
+    ),
+    el(
+      'div',
+      { classList: ['panel__section'] },
       el(
         'div',
-        { classList: ['panel__section'] },
+        { classList: ['panel__info'] },
         el('img', {
-          classList: ['panel__icon', 'panel__icon--xl'],
-          src: icon[data.icon],
+          classList: ['panel__icon', 'panel__icon--m'],
+          src: thermometer,
         }),
-        el('p', {
-          classList: ['panel__text', 'font-weight--med'],
-          text: `${data.conditions}`,
-        })
-      ),
-      el(
-        'div',
-        { classList: ['panel__section'] },
         el(
-          'div',
-          { classList: ['panel__info'] },
-          el('img', {
-            classList: ['panel__icon', 'panel__icon--m'],
-            src: thermometer,
-          }),
-          el(
-            'h2',
-            {
-              classList: ['panel__subheading', 'panel__temperature'],
-              text: `${data.temp}`,
-            },
-            el('span', {
-              classList: ['panel__temperature--unit'],
-              text: '°C',
-            })
-          )
-        ),
-        el(
-          'p',
+          'h2',
           {
-            classList: ['panel__text', 'panel__temperature'],
-            text: `Feels Like ${data.feelslike}`,
+            classList: ['panel__subheading', 'panel__temperature'],
+            text: `${data.temp}`,
           },
           el('span', {
             classList: ['panel__temperature--unit'],
@@ -85,29 +70,40 @@ const Panel = (data) => {
         )
       ),
       el(
-        'div',
+        'p',
         {
-          classList: ['panel__section', 'panel__section--side', 'opacity-75'],
+          classList: ['panel__text', 'panel__temperature'],
+          text: `Feels Like ${data.feelslike}`,
         },
-        el(
-          'div',
-          { classList: ['panel__info'] },
-          el('img', {
-            classList: ['panel__icon', 'panel__icon--xs'],
-            src: waterOutline,
-          }),
-          el('p', { classList: ['panel__text'], text: `${data.humidity}%` })
-        ),
-        el('div', { text: '|' }),
-        el(
-          'div',
-          { classList: ['panel__info'] },
-          el('img', {
-            classList: ['panel__icon', 'panel__icon--xs'],
-            src: windsock,
-          }),
-          el('p', { classList: ['panel__text'], text: `${data.windspeed}km/h` })
-        )
+        el('span', {
+          classList: ['panel__temperature--unit'],
+          text: '°C',
+        })
+      )
+    ),
+    el(
+      'div',
+      {
+        classList: ['panel__section', 'panel__section--side', 'opacity-75'],
+      },
+      el(
+        'div',
+        { classList: ['panel__info'] },
+        el('img', {
+          classList: ['panel__icon', 'panel__icon--xs'],
+          src: waterOutline,
+        }),
+        el('p', { classList: ['panel__text'], text: `${data.humidity}%` })
+      ),
+      el('div', { text: '|' }),
+      el(
+        'div',
+        { classList: ['panel__info'] },
+        el('img', {
+          classList: ['panel__icon', 'panel__icon--xs'],
+          src: windsock,
+        }),
+        el('p', { classList: ['panel__text'], text: `${data.windspeed}km/h` })
       )
     )
   );
