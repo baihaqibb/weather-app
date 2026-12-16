@@ -36,10 +36,14 @@ const Header = () => {
     searchBtn
   );
 
-  searchBtn.addEventListener('click', () => {
+  const handleSearch = () => {
     const location = searchField.value;
     getData(location);
+  };
+  searchField.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleSearch();
   });
+  searchBtn.addEventListener('click', () => handleSearch());
 
   return el('header', { classList: ['header'] }, logo, searchbox);
 };

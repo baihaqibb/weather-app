@@ -69,6 +69,7 @@
   border: 1px solid oklch(97.807% 0.029 256.847 / 0.25);
   border-left: none;
   border-radius: 0px 8px 8px 0px;
+  cursor: pointer;
 }
 .search__icon {
   width: 24px;
