@@ -5,9 +5,17 @@ import { getWeatherIcon } from './weatherIcons.js';
 const subscribers = new Set();
 const notify = () => subscribers.forEach((fn) => fn());
 
-let state = { data: null, isLoading: false, errorMsg: '' };
+const state = { data: null, isLoading: false, errorMsg: '' };
+
+const settings = {
+  theme:
+    localStorage.getItem('theme') ??
+    (matchMedia('(prefer-color-scheme: dark)').matches ? 'dark' : 'light'),
+  unit: localStorage.getItem('unit') ?? 'metric',
+};
 
 export const getState = () => state;
+export const getSettings = () => settings;
 
 export const subscribe = (fn) => {
   subscribers.add(fn);
@@ -21,7 +29,10 @@ export const getData = async (location) => {
     notify();
     const data = await fetchWeatherData(location);
     data.weatherIcon = await getWeatherIcon(data.icon);
-    data.bg = await getBackground(data.icon);
+    data.bg = {
+      light: await getBackground(data.icon, 'light'),
+      dark: await getBackground(data.icon, 'dark'),
+    };
     state.isLoading = false;
     state.data = data;
     notify();
@@ -29,4 +40,11 @@ export const getData = async (location) => {
     state.errorMsg = e;
     notify();
   }
+};
+
+export const setSettings = (key, val) => {
+  settings[key] = val;
+  localStorage.setItem(key, val);
+  if (key === 'theme') document.documentElement.dataset.theme = val;
+  notify();
 };
