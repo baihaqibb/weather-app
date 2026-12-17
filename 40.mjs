@@ -1,0 +1,1 @@
+export const __webpack_esm_ids__=[40];export const __webpack_esm_modules__={40(e){e.exports=new URL("./2afd3e7710652f944bcf.svg",import.meta.url).href}};
