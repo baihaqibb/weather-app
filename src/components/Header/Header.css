@@ -10,6 +10,35 @@
   z-index: 1;
   border-bottom: 1px solid var(--color-base-300);
 }
+.header__actions {
+  display: flex;
+  gap: 16px;
+}
+.header__btn {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 100%;
+}
+.header__btn:hover {
+  background-color: hsl(0, 0%, 0%, 0.1);
+  filter: brightness(0.9);
+}
+.header__btn:active {
+  background-color: hsl(0, 0%, 0%, 0.2);
+  filter: brightness(0.8);
+}
+.header__icon {
+  width: 24px;
+  height: 24px;
+}
+:root[data-theme='dark'] .header__icon {
+  filter: invert();
+}
 
 .logo {
   display: flex;
@@ -70,6 +99,14 @@
   border-left: none;
   border-radius: 0px 8px 8px 0px;
   cursor: pointer;
+}
+.search__btn:hover {
+  background-color: var(--color-primary);
+  filter: brightness(0.9);
+}
+.search__btn:active {
+  background-color: var(--color-primary);
+  filter: brightness(0.8);
 }
 .search__icon {
   width: 24px;

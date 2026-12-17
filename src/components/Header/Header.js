@@ -2,7 +2,9 @@ import './Header.css';
 import el from '../../utils/createElement.js';
 import weatherPartlyCloudy from '../../assets/icons/weather-partly-cloudy.svg';
 import magnify from '../../assets/icons/magnify.svg';
+import cogOutline from '../../assets/icons/cog-outline.svg';
 import { getData } from '../../utils/view.js';
+import Settings from '../Settings/Settings.js';
 
 const Header = () => {
   const logo = el(
@@ -45,7 +47,23 @@ const Header = () => {
   });
   searchBtn.addEventListener('click', () => handleSearch());
 
-  return el('header', { classList: ['header'] }, logo, searchbox);
+  const settingsBtn = el(
+    'button',
+    {
+      classList: ['header__btn'],
+      attr: { popovertarget: 'settings' },
+    },
+    el('img', { classList: ['header__icon'], src: cogOutline })
+  );
+
+  const actions = el(
+    'div',
+    { classList: ['header__actions'] },
+    searchbox,
+    settingsBtn
+  );
+
+  return el('header', { classList: ['header'] }, logo, actions, Settings());
 };
 
 export default Header;

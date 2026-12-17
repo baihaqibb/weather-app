@@ -3,8 +3,9 @@ import el from '../../utils/createElement.js';
 import thermometer from '../../assets/icons/thermometer.svg';
 import waterOutline from '../../assets/icons/water-outline.svg';
 import windsock from '../../assets/icons/windsock.svg';
-import { getState, subscribe } from '../../utils/view.js';
+import { getSettings, getState, subscribe } from '../../utils/view.js';
 import { capitalize } from '../../utils/formatString.js';
+import { celciusToFahrenheit, kmphToMph } from '../../utils/convert.js';
 
 const Content = () => {
   const root = el('main', { classList: ['content'] });
@@ -23,7 +24,7 @@ const Content = () => {
       return;
     }
     root.replaceChildren(Panel(state.data));
-    root.style.backgroundImage = `url(${state.data.bg})`;
+    root.style.backgroundImage = `url(${state.data.bg[getSettings().theme]})`;
   };
 
   render();
@@ -32,6 +33,14 @@ const Content = () => {
 };
 
 const Panel = (data) => {
+  const imperial = getSettings().unit === 'imperial';
+  const temp = imperial ? celciusToFahrenheit(data.temp) : data.temp;
+  const feelsLike = imperial ? celciusToFahrenheit(data.feelslike) : data.temp;
+  const tempUnit = imperial ? '°F' : '°C';
+  const wind = imperial
+    ? `${kmphToMph(data.windspeed)} mph`
+    : `${data.windspeed} km/h`;
+
   return el(
     'div',
     { classList: ['panel'] },
@@ -65,11 +74,11 @@ const Panel = (data) => {
           'h2',
           {
             classList: ['panel__subheading', 'panel__temperature'],
-            text: `${data.temp}`,
+            text: `${temp}`,
           },
           el('span', {
             classList: ['panel__temperature--unit'],
-            text: '°C',
+            text: tempUnit,
           })
         )
       ),
@@ -77,11 +86,11 @@ const Panel = (data) => {
         'p',
         {
           classList: ['panel__text', 'panel__temperature'],
-          text: `Feels Like ${data.feelslike}`,
+          text: `Feels Like ${feelsLike}`,
         },
         el('span', {
           classList: ['panel__temperature--unit'],
-          text: '°C',
+          text: tempUnit,
         })
       )
     ),
@@ -107,7 +116,7 @@ const Panel = (data) => {
           classList: ['panel__icon', 'panel__icon--xs'],
           src: windsock,
         }),
-        el('p', { classList: ['panel__text'], text: `${data.windspeed}km/h` })
+        el('p', { classList: ['panel__text'], text: wind })
       )
     )
   );
