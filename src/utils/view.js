@@ -8,14 +8,20 @@ const notify = () => subscribers.forEach((fn) => fn());
 const state = { data: null, isLoading: false, errorMsg: '' };
 
 const settings = {
-  theme:
-    localStorage.getItem('theme') ??
-    (matchMedia('(prefer-color-scheme: dark)').matches ? 'dark' : 'light'),
-  unit: localStorage.getItem('unit') ?? 'metric',
+  theme: localStorage.getItem('theme'),
+  unit: localStorage.getItem('unit'),
 };
 
 export const getState = () => state;
-export const getSettings = () => settings;
+export const getSettings = () => {
+  if (!localStorage.getItem('theme'))
+    setSettings(
+      'theme',
+      matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    );
+  if (!localStorage.getItem('unit')) setSettings('unit', 'metric');
+  return settings;
+};
 
 export const subscribe = (fn) => {
   subscribers.add(fn);
