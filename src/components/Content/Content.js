@@ -35,7 +35,9 @@ const Content = () => {
 const Panel = (data) => {
   const imperial = getSettings().unit === 'imperial';
   const temp = imperial ? celciusToFahrenheit(data.temp) : data.temp;
-  const feelsLike = imperial ? celciusToFahrenheit(data.feelslike) : data.temp;
+  const feelsLike = imperial
+    ? celciusToFahrenheit(data.feelslike)
+    : data.feelslike;
   const tempUnit = imperial ? '°F' : '°C';
   const wind = imperial
     ? `${kmphToMph(data.windspeed)} mph`
